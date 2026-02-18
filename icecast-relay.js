@@ -104,6 +104,10 @@ function connectToIcecast() {
     icecastSocket.on('close', () => {
       console.log('[RELAY] Conexion a Icecast cerrada');
       isConnected = false;
+      setTimeout(() => {
+        console.log('[RELAY] Reconectando a Icecast...');
+        connectToIcecast().catch(() => {});
+      }, 5000);
     });
 
     setTimeout(() => {
@@ -158,7 +162,8 @@ app.use(express.json({ limit: '10mb' }));
  * POST /push-audio
  * Recibe chunks de audio traducido desde n8n
  */
-app.post('/push-audio', (req, res) => {
+// Usar app.all para aceptar POST y GET (EasyPanel proxy puede convertir POST→GET en redirect)
+app.all('/push-audio', (req, res) => {
   try {
     const { audioBase64, chunkIndex, sessionId, isSilence } = req.body;
     totalChunksReceived++;
