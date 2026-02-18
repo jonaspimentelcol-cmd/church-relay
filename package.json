@@ -1,0 +1,12 @@
+{
+  "name": "church-translator-relay",
+  "version": "1.0.0",
+  "description": "Relay server between n8n and Icecast for church live translation",
+  "main": "icecast-relay.js",
+  "scripts": {
+    "start": "node icecast-relay.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0"
+  }
+}
